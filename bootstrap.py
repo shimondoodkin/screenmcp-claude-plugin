@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# (import_name, pip_requirement). pygetwindow is Windows-only.
+# (import_name, pip_requirement). pygetwindow and comtypes (ui_tree) are Windows-only.
 CORE = [
     ("mss", "mss"),
     ("pynput", "pynput"),
@@ -23,6 +23,7 @@ CORE = [
 ]
 if sys.platform == "win32":
     CORE.append(("pygetwindow", "pygetwindow"))
+    CORE.append(("comtypes", "comtypes"))
 
 
 def _log(msg):

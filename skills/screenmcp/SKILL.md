@@ -28,7 +28,6 @@ Optional extras (only if the user needs them):
 
 ```
 pip install opencv-python   # camera / list_cameras
-pip install simpleaudio     # play_audio
 ```
 
 ## Core loop: look, then act
@@ -68,7 +67,7 @@ space. Since you are Claude, pass `model: "claude"` for best alignment. Explicit
   `set_clipboard`
 - **Windows / nav:** `focus_window`, `back`, `home`, `recents`
 - **System:** `is_elevated`, `elevate` (elevate is unsupported in stdio mode)
-- **Optional extras:** `camera`, `list_cameras` (`[camera]`), `play_audio` (`[audio]`)
+- **Optional extras:** `camera`, `list_cameras` (`[camera]`).
 
 ## Platform notes
 
@@ -77,7 +76,7 @@ space. Since you are Claude, pass `model: "claude"` for best alignment. Explicit
   permissions return an `isError` result naming the missing permission.
 - **Linux:** window ops need `wmctrl` (and `xdotool` for active window):
   `sudo apt install wmctrl xdotool`. Wayland is best-effort.
-- **`ui_tree`** is not implemented in this local server.
+- **`ui_tree`**: accessibility tree (Windows UI Automation; window list on macOS/Linux). Filter with `window`, `types`, `text_match`, `region`; `format: "flat"` gives `cx`/`cy` centers ready to click.
 
 ## Safety
 
