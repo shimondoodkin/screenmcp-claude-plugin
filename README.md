@@ -34,7 +34,6 @@ So there is normally **nothing to install by hand**. You just need Python 3.9+ o
 
 ```
 pip install opencv-python   # camera / list_cameras
-pip install simpleaudio     # play_audio
 ```
 
 ## What Claude can do
@@ -70,7 +69,9 @@ tests/                       unit + end-to-end stdio tests
   first use, then restart it.
 - **Linux:** `sudo apt install wmctrl xdotool` for window operations. Wayland is
   best-effort.
-- `ui_tree` and `elevate` are not implemented in this local stdio server.
+- `ui_tree` returns the full UI Automation tree on Windows and the window list on macOS/Linux.
+- `play_audio` plays a base64 WAV/MP3/OGG/FLAC/M4A file (`audio_data`, optional `volume`).
+- `elevate` is not implemented in this local stdio server.
 
 ## Credits
 
